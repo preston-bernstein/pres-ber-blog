@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // scripts/js-validate.sh runs the package audit with node.
+  "entry": ["scripts/package-check.mjs"],
+  // scripts/core-validate.sh runs these two from node_modules/.bin, which knip cannot see.
+  "ignoreDependencies": ["fallow", "jscpd"],
+  // Hugo is a system binary. scripts/install-gate-tools.sh installs the pinned version.
+  "ignoreBinaries": ["hugo"]
+}
