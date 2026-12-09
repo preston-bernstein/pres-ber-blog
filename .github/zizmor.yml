@@ -9,8 +9,10 @@ rules:
         "*": hash-pin
   ref-version-mismatch:
     ignore:
-      # GitHub's ref API resolves SamKirkland/FTP-Deploy-Action v4.4.0 to
-      # 110f9186 (2026-04-23); zizmor resolves the same tag to 3a9c65ae
-      # (2026-04-20). The pin is a commit SHA either way, so the security
-      # property holds and only the version comment is in dispute.
-      - main.yml:65
+      # SamKirkland/FTP-Deploy-Action has a tag AND a branch named v4.4.0:
+      # the tag points to 110f9186, the branch to 3a9c65ae. The pin is the
+      # tag commit; zizmor also sees the branch and flags the comment. The
+      # pin is a commit SHA either way, so the security property holds and
+      # only the version comment is in dispute. The number is the line of
+      # the `uses:` in main.yml; move it when that line moves.
+      - main.yml:81
