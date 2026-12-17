@@ -12,7 +12,7 @@ const path = require("path");
 // tears it back down to a clean [] state afterward.
 //
 // Builds into an isolated --destination (not ./public) and serves that with its own
-// http-server instance on a separate port, rather than reusing the suite's shared
+// static server instance on a separate port, rather than reusing the suite's shared
 // webServer/./public -- other spec files in this directory run concurrently
 // (fullyParallel: true) against the shared build, and rebuilding it mid-suite would
 // race their assertions against a moment when public/ is being overwritten.
@@ -27,7 +27,8 @@ const FIXTURE_URL = "https://example.com/linkblog-e2e-fixture";
 const FIXTURE_PUBLISHED = "2026-01-01T00:00:00+00:00";
 // No em/en-dash punctuation here: Hugo's Goldmark typographer extension rewrites
 // "--" to an en-dash in rendered output, which would make a literal string match fail.
-const FIXTURE_COMMENT = "Fixture entry for linkblog Playwright coverage, not real content.";
+const FIXTURE_COMMENT =
+  "Fixture entry for linkblog Playwright coverage, not real content.";
 
 /** @type {import('child_process').ChildProcess | undefined} */
 let serverProcess;
@@ -45,13 +46,20 @@ function writeFixtureEntry() {
 }
 
 function buildLinkblogContent() {
-  execFileSync("python3", ["scripts/build-linkblog.py"], { cwd: REPO_ROOT, stdio: "inherit" });
+  execFileSync("python3", ["scripts/build-linkblog.py"], {
+    cwd: REPO_ROOT,
+    stdio: "inherit",
+  });
 }
 
 function findGeneratedSlug() {
-  const generated = fs.readdirSync(CONTENT_DIR).filter((f) => f !== "_index.md");
+  const generated = fs
+    .readdirSync(CONTENT_DIR)
+    .filter((f) => f !== "_index.md");
   if (generated.length !== 1) {
-    throw new Error(`Expected exactly 1 generated link post, found ${generated.length}`);
+    throw new Error(
+      `Expected exactly 1 generated link post, found ${generated.length}`,
+    );
   }
   return generated[0].replace(/\.md$/, "");
 }
@@ -73,10 +81,22 @@ async function fetchStatusOrNull() {
 }
 
 async function serveIsolatedSite() {
-  const server = spawn("npx", ["http-server", DEST_DIR, "-p", String(PORT), "-s"], {
-    cwd: REPO_ROOT,
-    stdio: "ignore",
-  });
+  const server = spawn(
+    "python3",
+    [
+      "-m",
+      "http.server",
+      String(PORT),
+      "--bind",
+      "127.0.0.1",
+      "--directory",
+      DEST_DIR,
+    ],
+    {
+      cwd: REPO_ROOT,
+      stdio: "ignore",
+    },
+  );
   await expect.poll(fetchStatusOrNull, { timeout: 15000 }).toBe(200);
   return server;
 }
@@ -98,7 +118,10 @@ async function expectLinkPostPage(page) {
   await expect(page.locator(".article-content")).toContainText(FIXTURE_COMMENT);
   // Real published date rendered, not Hugo's zero-date fallback -- proves the
   // date-front-matter-injection workaround (linkblog-commons omits `date`) works.
-  await expect(page.locator("time").first()).toHaveAttribute("datetime", FIXTURE_PUBLISHED);
+  await expect(page.locator("time").first()).toHaveAttribute(
+    "datetime",
+    FIXTURE_PUBLISHED,
+  );
 }
 
 test.describe("Linkblog pipeline (real build, isolated destination)", () => {

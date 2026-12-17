@@ -26,7 +26,7 @@ module.exports = defineConfig({
     },
   ],
   webServer: {
-    command: "npx http-server ./public -p 1414 -s",
+    command: "python3 -m http.server 1414 --bind 127.0.0.1 --directory public",
     url: "http://127.0.0.1:1414",
     reuseExistingServer: !process.env.CI,
     timeout: 30000,
