@@ -1,6 +1,6 @@
-name: Stack gates
+name: Core, Actions, shell and writing gates # the branch rule requires this exact name
 
-# One job runs the pack gates that need no site build. A second job runs the JavaScript gate,
+# One job runs the pinned gate bundle. A second job runs the JavaScript gate,
 # which builds the site and runs the browser tests. main.yml already lints and tests on push to
 # main, so this workflow skips main to run each gate once.
 
@@ -28,50 +28,52 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  static-gates:
-    name: Core, Actions, shell and writing gates
+  gates:
+    name: Core, Actions, shell and writing gates # the branch rule requires this exact name
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
     steps:
-      - name: Checkout repo codebase
+      - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The writing gate diffs against origin/main, so it needs the full history.
-          fetch-depth: 0
-
-      - name: Set up Node.js
+          fetch-depth: 0 # the writing and supply-chain gates read the history
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.7"
+          enable-cache: false
+      - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 'lts/*'
-
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install the gate tools
+        run: bash scripts/gates.sh install core shell gha writing docker
+      - name: Install gitleaks and seed the trivy DB
+        # The supply-chain gate scans offline: it needs gitleaks on PATH and a trivy DB under 14 days old.
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gitleaks.tgz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP/bin" gitleaks
+          bundle="$(bash scripts/gates.sh path)"
+          PATH="$(dirname "$bundle")/tools-$(basename "$bundle")/bin:$PATH" \
+            trivy image --download-db-only --cache-dir "$RUNNER_TEMP/trivy"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          echo "SC_TRIVY_CACHE_DIR=$RUNNER_TEMP/trivy" >> "$GITHUB_ENV"
+      - name: Run the gates
+        run: bash scripts/gates.sh run core shell gha writing layout repo-governance logging agent-safety supply-chain
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
-
-      - name: Install gate tools
-        run: |
-          npm ci --ignore-scripts
-          pip install --require-hashes -r scripts/gate-requirements.txt
-          bash scripts/install-gate-tools.sh "$GATE_BIN"
-          echo "$GATE_BIN" >> "$GITHUB_PATH"
-          echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
-
-      - name: Core gate
-        run: bash scripts/core-validate.sh
-
       - name: Script tests
         run: python3 -m unittest discover -s tests/py -t tests/py
-
-      - name: GitHub Actions gate
-        run: bash scripts/gha-validate.sh
-
-      - name: Shell gate
-        run: bash scripts/shell-validate.sh
-
-      - name: Writing gate
-        run: bash scripts/writing-validate.sh
 
   js-gate:
     name: JavaScript gate
@@ -96,7 +98,14 @@ jobs:
           python-version: '3.11'
 
       - name: Install Hugo
-        run: bash scripts/install-gate-tools.sh "$GATE_BIN" hugo
+        env:
+          HUGO_SHA256: fea17b8c076f950bb2e9f9486667bdaa29422883888d509d63931c73e8a9b3a4
+        run: |
+          mkdir -p "$GATE_BIN"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/hugo.tgz" \
+            https://github.com/gohugoio/hugo/releases/download/v0.164.0/hugo_extended_0.164.0_Linux-64bit.tar.gz
+          echo "${HUGO_SHA256}  $RUNNER_TEMP/hugo.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/hugo.tgz" -C "$GATE_BIN" hugo
 
       - name: Install dependencies
         run: |

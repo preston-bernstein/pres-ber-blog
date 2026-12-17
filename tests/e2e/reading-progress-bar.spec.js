@@ -1,7 +1,7 @@
 // @ts-check
 const { test, expect } = require("@playwright/test");
 
-// Requirement 17 (docs/hugo-theme-refresh/): a reading-progress bar on blog post
+// Requirement 17 (docs/archive/hugo-theme-refresh/): a reading-progress bar on blog post
 // pages. Blowfish ships no such feature natively -- this is a real, hand-built
 // addition (layouts/partials/extend-footer.html), so it needs real coverage, not
 // an assumption that "the theme handles it."

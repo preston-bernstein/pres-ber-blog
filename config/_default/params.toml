@@ -53,7 +53,7 @@ defaultSocialImage = "images/og-image.png"
 
 # Blowfish theme: sticky/scrollspy TOC (requirement 16) and the "zen reading mode"
 # that was the deciding factor for choosing Blowfish over Congo (see
-# docs/hugo-theme-refresh/plan.md Design decisions) -- must come after all the bare
+# docs/archive/hugo-theme-refresh/plan.md Design decisions) -- must come after all the bare
 # top-level keys above and before [footer], same reparenting rule as above.
 [article]
   showTableOfContents = true

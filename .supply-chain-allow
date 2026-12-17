@@ -1,0 +1,1 @@
+sc-licenses union # union 0.5.0 has no license field in package.json or the lockfile; its LICENSE file is the MIT text and its README says MIT License (read from the npm tarball, 2026-12-16)

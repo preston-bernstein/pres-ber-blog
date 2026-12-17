@@ -1,7 +1,7 @@
 // @ts-check
 const { test, expect } = require("@playwright/test");
 
-// Requirements 6, 8, 9 (docs/hugo-theme-refresh/): the migrated Hugoplate
+// Requirements 6, 8, 9 (docs/archive/hugo-theme-refresh/): the migrated Hugoplate
 // {{< image >}} shortcode calls render correctly under Blowfish, comments are
 // wired up (not silently dropped), and analytics (GTM) fires.
 const POST = "/blog/secure-services-docker-compose-and-nordvpn/";

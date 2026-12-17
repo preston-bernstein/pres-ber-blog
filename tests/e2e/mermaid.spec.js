@@ -1,7 +1,7 @@
 // @ts-check
 const { test, expect } = require("@playwright/test");
 
-// Task 9 (docs/image-pipeline-2026/): Mermaid bundle-load-gate assertions.
+// Task 9 (docs/archive/image-pipeline-2026/): Mermaid bundle-load-gate assertions.
 // layouts/_default/_markup/render-codeblock-mermaid.html (fenced ```mermaid blocks)
 // and themes/blowfish/layouts/shortcodes/mermaid.html ({{< mermaid >}}) both emit
 // a <pre class="not-prose mermaid"> block, and a page-level guard is responsible
@@ -43,7 +43,7 @@ test.describe("Mermaid bundle load gate", () => {
   });
 });
 
-// Task 10 (docs/image-pipeline-2026/): Mermaid visual rendering assertions.
+// Task 10 (docs/archive/image-pipeline-2026/): Mermaid visual rendering assertions.
 // The bundle-load-gate tests above prove the script loads exactly once; they
 // don't prove mermaid.run() actually turned the fenced block's raw diagram
 // text into a rendered <svg>, or that the theme's updateMermaidTheme() (see
