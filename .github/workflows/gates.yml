@@ -1,4 +1,4 @@
-name: Stack gates
+name: Core, Actions, shell and writing gates # the branch rule requires this exact name
 
 # One job runs the pinned gate bundle. A second job runs the JavaScript gate,
 # which builds the site and runs the browser tests. main.yml already lints and tests on push to
@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   gates:
-    name: Stack gates
+    name: Core, Actions, shell and writing gates # the branch rule requires this exact name
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
