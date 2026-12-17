@@ -1,8 +1,5 @@
 layout-root-file .gitlab-ci.yml # GitLab reads its pipeline file from the repo root, and this is a kept alternate deploy path
 layout-root-file amplify.yml # AWS Amplify reads amplify.yml from the repo root, and this is a kept alternate deploy path
-layout-root-file netlify.toml # Netlify reads netlify.toml from the repo root, and this is a kept alternate deploy path
-layout-root-file vercel.json # Vercel reads vercel.json from the repo root, and this is a kept alternate deploy path
 layout-root-file vercel-build.sh # vercel.json names it as the build source by its root path, and tests/shell/vercel-build.bats runs it there
 layout-root-file _redirects # a move to static/ would add a /_redirects file to the published site, so it stays here untouched
-layout-root-file .markdownlint.json # the markdownlint editor extension finds its config only in the folder root
 layout-folder-size assets/images # Hugo pipeline paths in published posts name these files, and a move would change published image paths
