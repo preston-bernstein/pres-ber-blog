@@ -127,7 +127,7 @@ Download or build the latest verified Hugo Extended binary matching the pinned C
 ### Step 18: Remove Hugoplate Npm Scripts and Script Files
 **What**: Delete `package.json` entries for `theme-setup` and `update-theme` scripts. Delete the backing script files `scripts/themeSetup.js` and `scripts/themeUpdate.js`. Keep all other scripts (dev, build, preview, project-setup, update-modules, etc.) and verify `project-setup` remains a safe no-op (it checks for `themes/` existence; since `themes/blowfish/` exists, the guard passes).
 **Files**: `package.json` (modified), `scripts/themeSetup.js` (deleted), `scripts/themeUpdate.js` (deleted).
-**Test**: `npm run theme-setup` or `npm run update-theme` fail with "npm ERR! unknown script"; `npm run project-setup` runs without error.
+**Test**: `npm run theme-setup` or `npm run update-theme` fail with the npm error "unknown script"; `npm run project-setup` runs without error.
 **Depends on**: none.
 **Parallelizable**: Yes.
 

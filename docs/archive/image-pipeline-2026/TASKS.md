@@ -1,6 +1,6 @@
 # Tasks: 2026 Image Pipeline (WebP/srcset/LQIP + Mermaid)
 
-Generated from: docs/image-pipeline-2026/ on 2026-08-10
+Generated from: docs/archive/image-pipeline-2026/ on 2026-08-10
 
 ## Status legend
 - [ ] pending

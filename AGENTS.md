@@ -1,17 +1,14 @@
+<!-- last-reviewed: 2026-12-16 -->
 # Agent rules for pres-ber-blog
 
 This repo is a Hugo blog on the Blowfish theme. CLAUDE.md holds the voice and GEO rules for posts. This file holds the build and gate rules.
 
 ## Commands
 
-- The one gate: `bash scripts/core-validate.sh` (file size, names, complexity, function length, parameters, nesting, duplication). Run it before you say a task is done.
-- GitHub Actions gate: `bash scripts/gha-validate.sh` (workflow-check.py, actionlint, zizmor).
+- The gates: `bash scripts/gates.sh run core shell gha writing layout repo-governance logging agent-safety supply-chain`. CI runs the same list. The first run downloads the bundle pinned in `.gates-pin`.
 - JavaScript gate: `bash scripts/js-validate.sh` (package-check, eslint, `npm test`). Install with `npm ci`. `npm install` is not allowed.
-- Shell gate: `bash scripts/shell-validate.sh` (bash -n, shell-check.py, shellcheck, shfmt, bats).
-- Python script tests: `python3 -m unittest discover -s tests/py -t tests/py` (build-linkblog.py and geo-gate.py).
-- Writing gate: `bash scripts/writing-validate.sh` (Vale on the files that changed against main).
-- Hook: `git config core.hooksPath .githooks`. It runs all five gates. Never commit with `--no-verify`.
-- Tools: `pip install --require-hashes -r scripts/gate-requirements.txt` (lizard, zizmor), `npm ci` (jscpd), `bash scripts/install-gate-tools.sh DIR` (actionlint, shellcheck, shfmt, vale, bats, hugo).
+- Python script tests are in `tests/py/` (build-linkblog.py and geo-gate.py). Run them with the standard `unittest` module in discover mode: `-s tests/py -t tests/py`.
+- Hook: `git config core.hooksPath .githooks`. It runs the gate list above and the JavaScript gate. Never commit with `--no-verify`.
 
 ## Core rules
 
@@ -25,8 +22,8 @@ This repo is a Hugo blog on the Blowfish theme. CLAUDE.md holds the voice and GE
 - Fail loudly: return or raise an error with context. Never swallow one. Comments say why, not what.
 - Delete dead code and unused options.
 - A behavior change ships with a test that fails without it. Do not edit generated files; change the generator.
-- Never edit a limit or a config to make a run pass. Fix the code. A waiver goes in `.core-allow` with a reason. Baselines in `.core-baseline.json` only shrink.
-- The scripts that start with `core-`, `gha-`, `js-`, `shell-`, `writing-` and `workflow-` come from the stack packs. Copy updates from the packs. Do not edit them here.
+- Never edit a limit or a config to make a run pass. Fix the code. A waiver goes in the gate's allow file with a reason.
+- `scripts/gates.sh` fetches the gate scripts from the pinned bundle. `scripts/js-validate.sh` and `scripts/package-check.mjs` are copies of pack files. Update them by copying, never by editing.
 
 ## GitHub Actions rules
 

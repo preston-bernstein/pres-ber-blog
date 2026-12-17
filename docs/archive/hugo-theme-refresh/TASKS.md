@@ -1,6 +1,6 @@
 # Tasks: Hugo Theme Refresh (pres-ber-blog)
 
-Generated from: docs/hugo-theme-refresh/ on 2026-08-10
+Generated from: docs/archive/hugo-theme-refresh/ on 2026-08-10
 
 Note: corrected a circular dependency from steps.md during load — Step 21 (edit
 `.github/workflows/main.yml`) originally depended on Step 23 (build validation),
@@ -42,7 +42,7 @@ only; Step 23 does not depend on Step 21; Step 27 (commit) depends on both.
 
 ### Task 4 (Step 3): Research and Record Blowfish Conventions
 **Status**: [x] done
-**Files**: `docs/hugo-theme-refresh/blowfish-schema.md` (new)
+**Files**: `docs/archive/hugo-theme-refresh/blowfish-schema.md` (new)
 **Test**: Schema doc has 4 sections (author front-matter, author-social, TOC, comments) each citing a doc URL.
 **Depends on**: Task 3
 **Parallelizable**: Yes (within wave 3)

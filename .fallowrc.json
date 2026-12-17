@@ -4,7 +4,7 @@
   // This is a Hugo static site (Go templates), not a JS/TS app -- there is no
   // src/index or src/main. The real JS surface fallow can meaningfully analyze
   // is: the Hugo project-setup scripts, playwright.config.js, and the new e2e
-  // specs added by the theme-refresh migration (docs/hugo-theme-refresh/).
+  // specs added by the theme-refresh migration (docs/archive/hugo-theme-refresh/).
   "entry": [
     "scripts/*.js",
     "playwright.config.js",

@@ -1,7 +1,7 @@
 // @ts-check
 const { test, expect } = require("@playwright/test");
 
-// Requirements 19-20 (docs/hugo-theme-refresh/): dark/light mode set via the CSS
+// Requirements 19-20 (docs/archive/hugo-theme-refresh/): dark/light mode set via the CSS
 // color-scheme property (with light-dark()/prefers-color-scheme), applied before
 // first paint (no flash of the wrong mode), with a user override that persists via
 // localStorage. Blowfish's own script handles the class-toggle + no-flash part;

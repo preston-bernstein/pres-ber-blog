@@ -1,7 +1,7 @@
 // @ts-check
 const { test, expect } = require("@playwright/test");
 
-// Task 8 (docs/image-pipeline-2026/): the site-level render-image.html hook
+// Task 8 (docs/archive/image-pipeline-2026/): the site-level render-image.html hook
 // (layouts/_default/_markup/render-image.html) converts every local raster
 // Markdown image to WebP at two responsive widths, embeds a base64 LQIP
 // blur-up placeholder as an inline background-image, wires up mediumZoom via

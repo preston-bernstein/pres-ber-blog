@@ -1,7 +1,7 @@
 // @ts-check
 const { test, expect } = require("@playwright/test");
 
-// Requirement 16 (docs/hugo-theme-refresh/): sticky, scrollspy-enabled table of
+// Requirement 16 (docs/archive/hugo-theme-refresh/): sticky, scrollspy-enabled table of
 // contents on blog post pages. This surface was completely broken until two fixes
 // landed during browser-driven verification: article.showTableOfContents was never
 // set, and hugo.toml's [markup.tableOfContents] ordered=true made Hugo emit <ol>

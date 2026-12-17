@@ -5,7 +5,7 @@ const { defineConfig, devices } = require("@playwright/test");
 // Playwright can launch directly. The `hugo` binary is not on this repo's own
 // dependency tree (it's a separately installed Go binary, pinned exactly by
 // .github/workflows/main.yml's HUGO_VERSION and validated locally against that
-// same pin during the theme-refresh migration, see docs/hugo-theme-refresh/).
+// same pin during the theme-refresh migration, see docs/archive/hugo-theme-refresh/).
 // webServer here just serves the already-built ./public/ directory over HTTP,
 // which is what these specs need -- they test the built output, not a live
 // Hugo dev-server reload loop.
