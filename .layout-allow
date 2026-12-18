@@ -1,1 +1,0 @@
-layout-root-file _redirects # Netlify reads it from the root, but moving it to static/ would make Hugo publish it to the live FTP site; legacy Netlify path only

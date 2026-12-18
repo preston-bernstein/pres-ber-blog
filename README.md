@@ -13,7 +13,7 @@ Source for [prestonbernstein.com](https://www.prestonbernstein.com), a personal 
 | Styling | Blowfish's own precompiled CSS bundle (no site-level Tailwind/PostCSS build step) |
 | Content | Markdown, under `content/english/` |
 | Comments | Disqus |
-| Deploy | GitHub Actions → FTP (push to `main`); GitLab CI + Netlify/Vercel/Amplify configs also present |
+| Deploy | GitHub Actions → FTP (push to `main`); GitLab CI + Vercel/Amplify configs also present |
 
 ## Project layout
 
@@ -100,7 +100,7 @@ linkblog-commons can't silently break this repo's push-to-main deploy.
 
 ## Deploy
 
-`main.yml` builds with Hugo and deploys `public/` to the production host over FTP on every push to `main` -- there is no staging environment. `.gitlab-ci.yml`, `netlify.toml`, `vercel.json`, and `amplify.yml` are alternate/legacy build configs for those platforms and are not the active deploy path unless wired up on that platform.
+`main.yml` builds with Hugo and deploys `public/` to the production host over FTP on every push to `main` -- there is no staging environment. `.gitlab-ci.yml`, `vercel.json`, and `amplify.yml` are alternate/legacy build configs for those platforms and are not the active deploy path unless wired up on that platform.
 
 ## License
 
