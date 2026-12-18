@@ -29,9 +29,4 @@ export default defineConfig([
       "max-params": ["error", 4],
     },
   },
-  {
-    // A command-line check: standard output is how it reports.
-    files: ["scripts/package-check.mjs"],
-    rules: { "no-console": "off" },
-  },
 ])

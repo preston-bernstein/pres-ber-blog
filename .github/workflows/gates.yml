@@ -84,7 +84,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 1
+          fetch-depth: 0 # the js gate compares changed lines against origin/main
           submodules: true
 
       - name: Set up Node.js
@@ -121,4 +121,4 @@ jobs:
         run: python3 scripts/build-linkblog.py
 
       - name: JavaScript gate
-        run: bash scripts/js-validate.sh
+        run: bash scripts/gates.sh run js
