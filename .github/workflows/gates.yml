@@ -121,4 +121,4 @@ jobs:
         run: python3 scripts/build-linkblog.py
 
       - name: JavaScript gate
-        run: bash scripts/js-validate.sh
+        run: bash scripts/gates.sh run js

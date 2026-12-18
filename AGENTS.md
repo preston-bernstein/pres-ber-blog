@@ -6,7 +6,7 @@ This repo is a Hugo blog on the Blowfish theme. CLAUDE.md holds the voice and GE
 ## Commands
 
 - The gates: `bash scripts/gates.sh run core shell gha writing layout repo-governance logging agent-safety supply-chain`. CI runs the same list. The first run downloads the bundle pinned in `.gates-pin`.
-- JavaScript gate: `bash scripts/js-validate.sh` (package-check, eslint, `npm test`). Install with `npm ci`. `npm install` is not allowed.
+- JavaScript gate: `bash scripts/gates.sh run js` (package-check, eslint, `npm test`). Install with `npm ci`. `npm install` is not allowed.
 - Python script tests are in `tests/py/` (build-linkblog.py and geo-gate.py). Run them with the standard `unittest` module in discover mode: `-s tests/py -t tests/py`.
 - Hook: `git config core.hooksPath .githooks`. It runs the gate list above and the JavaScript gate. Never commit with `--no-verify`.
 
@@ -23,7 +23,7 @@ This repo is a Hugo blog on the Blowfish theme. CLAUDE.md holds the voice and GE
 - Delete dead code and unused options.
 - A behavior change ships with a test that fails without it. Do not edit generated files; change the generator.
 - Never edit a limit or a config to make a run pass. Fix the code. A waiver goes in the gate's allow file with a reason.
-- `scripts/gates.sh` fetches the gate scripts from the pinned bundle. `scripts/js-validate.sh` and `scripts/package-check.mjs` are copies of pack files. Update them by copying, never by editing.
+- `scripts/gates.sh` fetches the gate scripts from the pinned bundle.
 
 ## GitHub Actions rules
 

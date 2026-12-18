@@ -5,4 +5,4 @@ set -euo pipefail
 root="$(git rev-parse --show-toplevel)"
 export PATH="$root/node_modules/.bin:$PATH"
 bash "$root/scripts/gates.sh" run core shell gha writing layout repo-governance logging agent-safety supply-chain
-bash "$root/scripts/js-validate.sh" "$root"
+bash "$root/scripts/gates.sh" run js
