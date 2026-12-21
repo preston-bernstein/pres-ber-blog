@@ -1,24 +1,14 @@
-name: Core, Actions, shell and writing gates # the branch rule requires this exact name
+name: gates
 
-# One job runs the pinned gate bundle. A second job runs the JavaScript gate,
-# which builds the site and runs the browser tests. main.yml already lints and tests on push to
-# main, so this workflow skips main to run each gate once.
-
-defaults:
-  run:
-    shell: bash
+# The shared bundle runs every gate that matches this repo (core, shell, gha, writing, js and the rest).
+# main.yml already lints and tests on push to main, so this workflow skips main to run each gate once.
 
 on:
   pull_request:
-    branches:
-      - main
+    branches: [main]
   push:
-    branches-ignore:
-      - main
+    branches-ignore: [main]
   workflow_dispatch:
-
-env:
-  GATE_BIN: ${{ github.workspace }}/../gate-bin
 
 permissions:
   contents: read
@@ -29,96 +19,26 @@ concurrency:
 
 jobs:
   gates:
-    name: Core, Actions, shell and writing gates # the branch rule requires this exact name
+    uses: preston-bernstein/ci-workflows/.github/workflows/gates.yml@9396277abeb29d99d44421762538d95a1c648720 # gates-v1.4.4
+    with:
+      submodules: 'true'
+      setup-command: bash scripts/ci-setup.sh
+      timeout-minutes: 30
+    permissions:
+      contents: read
+
+  script-tests:
+    name: Script tests
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      GITLEAKS_VERSION: 8.30.1
-      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    timeout-minutes: 10
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0 # the writing and supply-chain gates read the history
-      - name: Set up uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-        with:
-          version: "0.13.7"
-          enable-cache: false
-      - name: Set up Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "22"
-          package-manager-cache: false
-      - name: Install the gate tools
-        run: bash scripts/gates.sh install core shell gha writing docker logging
-      - name: Install gitleaks and seed the trivy DB
-        # The supply-chain gate scans offline: it needs gitleaks on PATH and a trivy DB under 14 days old.
-        run: |
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gitleaks.tgz" \
-            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
-          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
-          mkdir -p "$RUNNER_TEMP/bin"
-          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP/bin" gitleaks
-          bundle="$(bash scripts/gates.sh path)"
-          PATH="$(dirname "$bundle")/tools-$(basename "$bundle")/bin:$PATH" \
-            trivy image --download-db-only --cache-dir "$RUNNER_TEMP/trivy"
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-          echo "SC_TRIVY_CACHE_DIR=$RUNNER_TEMP/trivy" >> "$GITHUB_ENV"
-      - name: Run the gates
-        run: bash scripts/gates.sh run core shell gha writing layout repo-governance logging agent-safety supply-chain
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
       - name: Script tests
         run: python3 -m unittest discover -s tests/py -t tests/py
-
-  js-gate:
-    name: JavaScript gate
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - name: Checkout repo codebase
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0 # the js gate compares changed lines against origin/main
-          submodules: true
-
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 'lts/*'
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.11'
-
-      - name: Install Hugo
-        env:
-          HUGO_SHA256: fea17b8c076f950bb2e9f9486667bdaa29422883888d509d63931c73e8a9b3a4
-        run: |
-          mkdir -p "$GATE_BIN"
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/hugo.tgz" \
-            https://github.com/gohugoio/hugo/releases/download/v0.164.0/hugo_extended_0.164.0_Linux-64bit.tar.gz
-          echo "${HUGO_SHA256}  $RUNNER_TEMP/hugo.tgz" | sha256sum -c -
-          tar -xzf "$RUNNER_TEMP/hugo.tgz" -C "$GATE_BIN" hugo
-
-      - name: Install dependencies
-        run: |
-          echo "$GATE_BIN" >> "$GITHUB_PATH"
-          npm ci
-          npx playwright install --with-deps chromium
-
-      # Same commit pin as main.yml: an upstream change cannot break the build unseen.
-      - name: Install linkblog-commons
-        run: pip install "git+https://github.com/preston-bernstein/linkblog-commons.git@f12f008aed587d7d643db8ec5b787f60474ee96a"
-
-      - name: Build linkblog content
-        run: python3 scripts/build-linkblog.py
-
-      - name: JavaScript gate
-        run: bash scripts/gates.sh run js
