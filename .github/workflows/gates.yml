@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   gates:
-    uses: preston-bernstein/ci-workflows/.github/workflows/gates.yml@9396277abeb29d99d44421762538d95a1c648720 # gates-v1.4.4
+    uses: preston-bernstein/ci-workflows/.github/workflows/gates.yml@e4a42d6de16b61e9e7ad6a932d8df90c1a56d98b # gates-v1.4.5
     with:
       submodules: 'true'
       setup-command: bash scripts/ci-setup.sh

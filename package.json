@@ -9,12 +9,15 @@
     "build": "hugo --gc --minify --templateMetrics --templateMetricsHints --forceSyncStatic",
     "preview": "hugo server --disableFastRender --navigateToChanged --templateMetrics --templateMetricsHints --watch --forceSyncStatic -e production --minify",
     "format": "prettier -w .",
-    "test": "npm run build && playwright test",
-    "lint": "eslint ."
+    "test": "npm run build && playwright test && npm run test:unit",
+    "lint": "eslint .",
+    "test:unit": "c8 --reporter=json --report-dir=coverage --include=scripts node --test tests/unit"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.62.1",
+    "c8": "^12.0.0",
+    "dependency-cruiser": "^18.9.1",
     "eslint": "^10.14.0",
     "fallow": "^3.14.0",
     "globals": "^17.14.0",
