@@ -11,7 +11,7 @@
     "format": "prettier -w .",
     "test": "npm run build && playwright test && npm run test:unit",
     "lint": "eslint .",
-    "test:unit": "c8 --reporter=json --report-dir=coverage --include=scripts node --test tests/unit"
+    "test:unit": "c8 --reporter=json --report-dir=coverage --include=scripts node --test tests/unit/*.test.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
