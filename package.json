@@ -21,7 +21,7 @@
     "eslint": "^10.14.0",
     "fallow": "^3.14.0",
     "globals": "^17.14.0",
-    "jscpd": "5.4.2",
+    "jscpd": "5.4.4",
     "knip": "^6.47.0",
     "prettier": "^3.2.5",
     "prettier-plugin-go-template": "0.0.15"
