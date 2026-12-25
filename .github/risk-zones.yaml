@@ -1,0 +1,9 @@
+# Paths that need a closer look in review (git-workflow pack, rule gw-risk-zones).
+high:
+  - ".github/**"
+  - ".githooks/**"
+  - "scripts/**"
+medium:
+  - "layouts/**"
+  - "config/**"
+  - "tests/**"
