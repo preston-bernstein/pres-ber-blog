@@ -27,7 +27,7 @@ This repo is a Hugo blog on the Blowfish theme. CLAUDE.md holds the voice and GE
 
 ## GitHub Actions rules
 
-- Pin every `uses:` to a full 40-character commit SHA with the version in a trailing comment. Dependabot keeps the pins current.
+- Pin every `uses:` to a full 40-character commit SHA with the version in a trailing comment. Renovate keeps the pins current.
 - Set `permissions: contents: read` at the top of every workflow. Raise it per job only where needed.
 - Never put `${{ github.event... }}`, `${{ github.head_ref }}` or `${{ inputs.x }}` inside `run:`. Pass it through `env:`.
 - Do not use `pull_request_target`. `actions/checkout` gets `persist-credentials: false`. Every job has `timeout-minutes`. No `secrets: inherit`.
